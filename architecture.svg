@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 364" width="940" height="364" font-family="Inter, Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#15803d"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arrIndigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#4338ca"/>
+    </marker>
+    <filter id="sh" x="-4%" y="-6%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.4" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <rect x="0" y="0" width="940" height="364" fill="#ffffff"/>
+
+  <!-- ================= ON-ROUTER PIPELINE ================= -->
+  <rect x="16" y="14" width="908" height="236" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="32" y="36" font-size="10.3" font-weight="700" fill="#0f172a" letter-spacing="0.2">EDGE GATEWAY PIPELINE — Raspberry Pi (with Pi-hole/VPN) or OpenWrt Router (Behind ISP ONU)</text>
+
+  <rect x="708" y="21" width="200" height="21" rx="10.5" fill="#e0e7ff" stroke="#a5b4fc" stroke-width="1"/>
+  <text x="808" y="35" font-size="9.6" font-weight="700" fill="#3730a3" text-anchor="middle">Target: &lt;500 KB • &lt;5 ms / flow</text>
+
+  <!-- LAN / Gateway Traffic -->
+  <g filter="url(#sh)">
+    <rect x="32" y="102" width="102" height="64" rx="7" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+    <text x="83" y="125" font-size="10.2" font-weight="700" fill="#0f172a" text-anchor="middle">LAN / Gateway</text>
+    <text x="83" y="139" font-size="10.2" font-weight="700" fill="#0f172a" text-anchor="middle">Traffic</text>
+    <text x="83" y="156" font-size="8.5" fill="#475569" text-anchor="middle">LAN side of ONU</text>
+  </g>
+
+  <line x1="134" y1="134" x2="158" y2="134" stroke="#334155" stroke-width="1.6" marker-end="url(#arrDark)"/>
+
+  <!-- Header-Only Capture -->
+  <g filter="url(#sh)">
+    <rect x="160" y="88" width="164" height="92" rx="7" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+    <rect x="160" y="88" width="164" height="24" rx="7" fill="#0f766e"/>
+    <rect x="160" y="102" width="164" height="10" fill="#0f766e"/>
+    <text x="242" y="104" font-size="10.2" font-weight="700" fill="#ffffff" text-anchor="middle">Header-Only Capture</text>
+    <text x="242" y="128" font-size="9.2" fill="#1e293b" text-anchor="middle">First ~64–96 B (no payload)</text>
+    <text x="242" y="144" font-size="9.0" fill="#1e293b" text-anchor="middle">Sizes, timing &amp; swarm counts</text>
+    <text x="242" y="160" font-size="9.0" fill="#475569" text-anchor="middle">No time-of-day bias</text>
+  </g>
+
+  <line x1="324" y1="134" x2="350" y2="134" stroke="#334155" stroke-width="1.6" marker-end="url(#arrDark)"/>
+
+  <!-- Stage 1: Fast Filter -->
+  <g filter="url(#sh)">
+    <rect x="352" y="90" width="148" height="88" rx="7" fill="#ffffff" stroke="#0369a1" stroke-width="1.5"/>
+    <rect x="352" y="90" width="148" height="24" rx="7" fill="#0369a1"/>
+    <rect x="352" y="104" width="148" height="10" fill="#0369a1"/>
+    <text x="426" y="106" font-size="10.2" font-weight="700" fill="#ffffff" text-anchor="middle">Stage 1: Fast Filter</text>
+    <text x="426" y="131" font-size="9.4" font-weight="600" fill="#0c4a6e" text-anchor="middle">Small decision tree</text>
+    <text x="426" y="147" font-size="9.1" fill="#1e293b" text-anchor="middle">Clears routine traffic</text>
+    <text x="426" y="162" font-size="9.0" fill="#475569" text-anchor="middle">Spots obvious floods/scans</text>
+  </g>
+
+  <!-- Clear benign (Up) -->
+  <path d="M 426 90 L 426 61 L 544 61" fill="none" stroke="#15803d" stroke-width="1.6" marker-end="url(#arrGreen)"/>
+  <text x="485" y="54" font-size="9.0" font-weight="600" fill="#15803d" text-anchor="middle">Routine (~85–95%)</text>
+  <rect x="546" y="47" width="122" height="28" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="1.3"/>
+  <text x="607" y="64.5" font-size="9.8" font-weight="700" fill="#14532d" text-anchor="middle">Ignore</text>
+
+  <!-- Obvious attack (Down) -->
+  <path d="M 426 178 L 426 214 L 544 214" fill="none" stroke="#b91c1c" stroke-width="1.6" marker-end="url(#arrRed)"/>
+  <text x="485" y="207" font-size="9.0" font-weight="600" fill="#b91c1c" text-anchor="middle">Obvious attack</text>
+  <rect x="546" y="196" width="150" height="36" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.3"/>
+  <text x="621" y="211.5" font-size="9.4" font-weight="700" fill="#7f1d1d" text-anchor="middle">Alert / Auto-Block</text>
+  <text x="621" y="224.5" font-size="8.0" fill="#991b1b" text-anchor="middle">Large swarm → timed block</text>
+
+  <!-- Ambiguous -> Stage 2 -->
+  <line x1="500" y1="134" x2="544" y2="134" stroke="#334155" stroke-width="1.6" marker-end="url(#arrDark)"/>
+  <text x="522" y="126" font-size="8.6" font-weight="700" fill="#334155" text-anchor="middle">Unclear</text>
+
+  <!-- Stage 2: Tiny Early AI + Anomaly Check -->
+  <g filter="url(#sh)">
+    <rect x="546" y="88" width="212" height="92" rx="7" fill="#ffffff" stroke="#4338ca" stroke-width="1.7"/>
+    <rect x="546" y="88" width="212" height="28" rx="7" fill="#4338ca"/>
+    <rect x="546" y="102" width="212" height="14" fill="#4338ca"/>
+    <text x="652" y="102" font-size="10.2" font-weight="700" fill="#ffffff" text-anchor="middle">Stage 2: Tiny Early-Packet AI</text>
+    <text x="652" y="112.5" font-size="8.8" fill="#e0e7ff" text-anchor="middle">+ Anomaly Check</text>
+    <text x="652" y="133" font-size="9.2" fill="#1e293b" text-anchor="middle">First 20–30 packets (size &amp; timing)</text>
+    <text x="652" y="149" font-size="9.2" fill="#1e293b" text-anchor="middle">Detects known &amp; unseen attacks</text>
+    <text x="652" y="165" font-size="8.9" fill="#4338ca" font-weight="600" text-anchor="middle">Compressed pure C / integer math</text>
+  </g>
+
+  <!-- Stage 2 Outputs -->
+  <line x1="758" y1="112" x2="798" y2="112" stroke="#15803d" stroke-width="1.6" marker-end="url(#arrGreen)"/>
+  <text x="778" y="105" font-size="8.8" font-weight="600" fill="#15803d" text-anchor="middle">Normal</text>
+  <rect x="800" y="97" width="108" height="30" rx="15" fill="#dcfce7" stroke="#15803d" stroke-width="1.3"/>
+  <text x="854" y="115.5" font-size="9.8" font-weight="700" fill="#14532d" text-anchor="middle">Ignore</text>
+
+  <line x1="758" y1="156" x2="798" y2="156" stroke="#b91c1c" stroke-width="1.6" marker-end="url(#arrRed)"/>
+  <text x="778" y="148" font-size="8.6" font-weight="600" fill="#b91c1c" text-anchor="middle">Attack /</text>
+  <text x="778" y="170" font-size="8.6" font-weight="600" fill="#b91c1c" text-anchor="middle">Unseen</text>
+  <rect x="800" y="136" width="108" height="40" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.3"/>
+  <text x="854" y="153" font-size="9.3" font-weight="700" fill="#7f1d1d" text-anchor="middle">Alert w/ Reason</text>
+  <text x="854" y="166.5" font-size="8.0" fill="#991b1b" text-anchor="middle">Escalate if no reply</text>
+
+  <!-- ================= OFFLINE TRAINING ================= -->
+  <rect x="16" y="266" width="908" height="84" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3" stroke-dasharray="6,4"/>
+  <text x="32" y="286" font-size="10.4" font-weight="700" fill="#334155" letter-spacing="0.3">OFFLINE TRAINING (On a Computer / GPU — Not on the Gateway)</text>
+
+  <g filter="url(#sh)">
+    <rect x="32" y="295" width="234" height="44" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.3"/>
+    <text x="149" y="313.5" font-size="9.8" font-weight="700" fill="#0f766e" text-anchor="middle">1. Public PCAP Datasets</text>
+    <text x="149" y="328" font-size="8.6" fill="#475569" text-anchor="middle">USTC-TFC2016 • CIC-IoT-2023 • Edge-IIoTset</text>
+  </g>
+
+  <line x1="266" y1="317" x2="294" y2="317" stroke="#475569" stroke-width="1.5" marker-end="url(#arrDark)"/>
+
+  <g filter="url(#sh)">
+    <rect x="296" y="295" width="214" height="44" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.3"/>
+    <text x="403" y="313.5" font-size="9.8" font-weight="700" fill="#0f172a" text-anchor="middle">2. Large Full-Flow Teacher</text>
+    <text x="403" y="328" font-size="8.6" fill="#475569" text-anchor="middle">Learns from complete connections</text>
+  </g>
+
+  <line x1="510" y1="317" x2="544" y2="317" stroke="#4338ca" stroke-width="1.5" marker-end="url(#arrIndigo)"/>
+  <text x="527" y="310" font-size="7.8" font-weight="700" fill="#4338ca" text-anchor="middle">Teaches</text>
+
+  <g filter="url(#sh)">
+    <rect x="546" y="295" width="212" height="44" rx="6" fill="#eef2ff" stroke="#4338ca" stroke-width="1.4"/>
+    <text x="652" y="313.5" font-size="9.8" font-weight="700" fill="#3730a3" text-anchor="middle">3. Tiny Student Model</text>
+    <text x="652" y="328" font-size="8.6" fill="#334155" text-anchor="middle">Full-to-early distillation + compress</text>
+  </g>
+
+  <!-- Compact Legend inside Offline Box -->
+  <rect x="780" y="295" width="128" height="44" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="792" y1="309" x2="814" y2="309" stroke="#334155" stroke-width="1.6"/>
+  <text x="820" y="312" font-size="8.2" fill="#475569">Live traffic flow</text>
+  <line x1="792" y1="326" x2="814" y2="326" stroke="#4338ca" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="820" y="329" font-size="8.2" fill="#475569">Deploy to gateway</text>
+
+  <!-- Dashed Deployment Arrow (x=726 clears Alert Rule ending at x=690 by 36px) -->
+  <line x1="726" y1="295" x2="726" y2="184" stroke="#4338ca" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrIndigo)"/>
+  <rect x="738" y="218" width="106" height="17" rx="8.5" fill="#eef2ff" stroke="#a5b4fc" stroke-width="0.9"/>
+  <text x="791" y="229.5" font-size="8.3" font-weight="700" fill="#3730a3" text-anchor="middle">Deploy tiny model</text>
+</svg>

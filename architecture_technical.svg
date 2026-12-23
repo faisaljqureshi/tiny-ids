@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 462" width="1000" height="462" font-family="Inter, Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrowDark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#334155"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#15803d"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#b91c1c"/>
+    </marker>
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#4338ca"/>
+    </marker>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#64748b"/>
+    </marker>
+    <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect x="0" y="0" width="1000" height="462" fill="#ffffff"/>
+
+  <!-- ================= ONLINE ROUTER PIPELINE ================= -->
+  <rect x="16" y="14" width="968" height="296" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="32" y="37" font-size="11.5" font-weight="700" fill="#0f172a" letter-spacing="0.4">ONLINE ROUTER PIPELINE — Pure Integer C99 on OpenWrt MT7621 (No FPU, Zero Python/PyTorch)</text>
+
+  <!-- Resource budget badge -->
+  <rect x="760" y="22" width="208" height="22" rx="11" fill="#e0e7ff" stroke="#a5b4fc" stroke-width="1"/>
+  <text x="864" y="36.5" font-size="10" font-weight="700" fill="#3730a3" text-anchor="middle">Budget: &lt;500 KB Flash | &lt;16 MB RAM</text>
+
+  <!-- Node 1: Router Traffic -->
+  <g filter="url(#cardShadow)">
+    <rect x="32" y="128" width="98" height="76" rx="7" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+    <text x="81" y="151" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">Router</text>
+    <text x="81" y="165" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">Traffic</text>
+    <text x="81" y="182" font-size="8.9" fill="#475569" text-anchor="middle">TLS 1.3 • QUIC</text>
+    <text x="81" y="194" font-size="8.9" fill="#475569" text-anchor="middle">DoH • IoT • Scans</text>
+  </g>
+
+  <!-- Arrow: Traffic -> Extractor -->
+  <line x1="130" y1="166" x2="154" y2="166" stroke="#334155" stroke-width="1.6" marker-end="url(#arrowDark)"/>
+
+  <!-- Node 2: Unified C libpcap Extractor -->
+  <g filter="url(#cardShadow)">
+    <rect x="156" y="102" width="188" height="128" rx="7" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+    <rect x="156" y="102" width="188" height="25" rx="7" fill="#0f766e"/>
+    <rect x="156" y="116" width="188" height="11" fill="#0f766e"/>
+    <text x="250" y="118.5" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">Unified C libpcap Extractor</text>
+
+    <text x="166" y="143" font-size="9.4" fill="#1e293b">• Header-only (64–96 B), drop payload</text>
+    <text x="166" y="158" font-size="9.4" fill="#1e293b">• Bounded LRU table (≤4,096 flows)</text>
+    <text x="166" y="173" font-size="9.4" fill="#1e293b">• 5s host counters (1–3 pkt scans)</text>
+    <text x="166" y="188" font-size="9.4" fill="#1e293b">• TLS ClientHello metadata (no decrypt)</text>
+    <text x="166" y="203" font-size="9.4" fill="#1e293b">• Dual trigger: K=20–30 pkts or TO</text>
+    <rect x="174" y="210" width="152" height="14" rx="7" fill="#ccfbf1"/>
+    <text x="250" y="220" font-size="8.4" font-weight="700" fill="#115e59" text-anchor="middle">Zero train–serve skew</text>
+  </g>
+
+  <!-- Arrow: Extractor -> Stage 1 -->
+  <line x1="344" y1="166" x2="370" y2="166" stroke="#334155" stroke-width="1.6" marker-end="url(#arrowDark)"/>
+
+  <!-- Node 3: Stage 1 Integer Tree Gate -->
+  <g filter="url(#cardShadow)">
+    <rect x="372" y="116" width="152" height="100" rx="7" fill="#ffffff" stroke="#0369a1" stroke-width="1.6"/>
+    <rect x="372" y="116" width="152" height="25" rx="7" fill="#0369a1"/>
+    <rect x="372" y="130" width="152" height="11" fill="#0369a1"/>
+    <text x="448" y="132.5" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">Stage 1: Tree Gate</text>
+
+    <text x="448" y="156" font-size="9.5" font-weight="600" fill="#0c4a6e" text-anchor="middle">emlearn Integer C</text>
+    <text x="448" y="172" font-size="9.3" fill="#1e293b" text-anchor="middle">&lt;50 KB flash • &lt;0.05 ms</text>
+    <text x="448" y="187" font-size="9.3" fill="#475569" text-anchor="middle">Flow + 5s host counters</text>
+    <text x="448" y="201" font-size="9.3" fill="#475569" text-anchor="middle">Zero floating-point ops</text>
+  </g>
+
+  <!-- Branch 3a: Clear Benign (Up) -->
+  <path d="M 448 116 L 448 72 L 570 72" fill="none" stroke="#15803d" stroke-width="1.6" marker-end="url(#arrowGreen)"/>
+  <text x="509" y="65" font-size="9.2" font-weight="600" fill="#15803d" text-anchor="middle">Clear benign (85–95%)</text>
+  <rect x="572" y="56" width="144" height="32" rx="16" fill="#dcfce7" stroke="#15803d" stroke-width="1.3"/>
+  <text x="644" y="75.5" font-size="10" font-weight="700" fill="#14532d" text-anchor="middle">Ignore (Fast Pass)</text>
+
+  <!-- Branch 3b: Obvious Flood / Scan (Down) -->
+  <path d="M 448 216 L 448 268 L 570 268" fill="none" stroke="#b91c1c" stroke-width="1.6" marker-end="url(#arrowRed)"/>
+  <text x="509" y="261" font-size="9.2" font-weight="600" fill="#b91c1c" text-anchor="middle">Flood / scan</text>
+  <rect x="572" y="250" width="166" height="36" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.3"/>
+  <text x="655" y="265" font-size="9.8" font-weight="700" fill="#7f1d1d" text-anchor="middle">Alert (Exact Tree Rule)</text>
+  <text x="655" y="278" font-size="8.6" fill="#991b1b" text-anchor="middle">Low-latency volumetric catch</text>
+
+  <!-- Branch 3c: Ambiguous -> Stage 2 -->
+  <line x1="524" y1="166" x2="570" y2="166" stroke="#334155" stroke-width="1.6" marker-end="url(#arrowDark)"/>
+  <text x="547" y="159" font-size="8.7" font-weight="700" fill="#334155" text-anchor="middle">Ambig.</text>
+  <text x="547" y="180" font-size="8.5" fill="#475569" text-anchor="middle">5–15%</text>
+
+  <!-- Node 4: Stage 2 INT8 1D-CNN + Benign-Centroid Distance -->
+  <g filter="url(#cardShadow)">
+    <rect x="572" y="108" width="216" height="116" rx="7" fill="#ffffff" stroke="#4338ca" stroke-width="1.8"/>
+    <rect x="572" y="108" width="216" height="30" rx="7" fill="#4338ca"/>
+    <rect x="572" y="124" width="216" height="14" fill="#4338ca"/>
+    <text x="680" y="122" font-size="10.4" font-weight="700" fill="#ffffff" text-anchor="middle">Stage 2: INT8 1D-CNN Student</text>
+    <text x="680" y="133.5" font-size="8.9" fill="#e0e7ff" text-anchor="middle">+ Benign-Centroid Anomaly Head</text>
+
+    <text x="582" y="153" font-size="9.2" fill="#1e293b">• 2×K raw (signed size, log-IAT) matrix</text>
+    <text x="582" y="168" font-size="9.2" fill="#1e293b">• TLS ClientHello &amp; TCP flag context</text>
+    <text x="582" y="183" font-size="9.2" fill="#1e293b">• Pure INT8 C99 (TinyMaix, no FP32)</text>
+    <text x="582" y="198" font-size="9.2" fill="#1e293b">• Penultimate centroid dist. (OOD)</text>
+    <rect x="598" y="204" width="164" height="14" rx="7" fill="#e0e7ff"/>
+    <text x="680" y="214" font-size="8.5" font-weight="700" fill="#3730a3" text-anchor="middle">~200–350 KB • &lt;5 ms worst-case</text>
+  </g>
+
+  <!-- Stage 2 Output Arrows -->
+  <line x1="788" y1="140" x2="840" y2="140" stroke="#15803d" stroke-width="1.6" marker-end="url(#arrowGreen)"/>
+  <text x="814" y="133" font-size="8.9" font-weight="600" fill="#15803d" text-anchor="middle">Normal</text>
+
+  <line x1="788" y1="194" x2="840" y2="194" stroke="#b91c1c" stroke-width="1.6" marker-end="url(#arrowRed)"/>
+  <text x="814" y="185" font-size="8.7" font-weight="600" fill="#b91c1c" text-anchor="middle">Attack /</text>
+  <text x="814" y="208" font-size="8.7" font-weight="600" fill="#b91c1c" text-anchor="middle">Unseen</text>
+
+  <!-- Output pills for Stage 2 -->
+  <rect x="842" y="123" width="126" height="34" rx="17" fill="#dcfce7" stroke="#15803d" stroke-width="1.3"/>
+  <text x="905" y="143.5" font-size="10" font-weight="700" fill="#14532d" text-anchor="middle">Ignore</text>
+
+  <rect x="842" y="170" width="126" height="48" rx="7" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.3"/>
+  <text x="905" y="188" font-size="9.8" font-weight="700" fill="#7f1d1d" text-anchor="middle">Alert w/ Reason</text>
+  <text x="905" y="201" font-size="8.4" fill="#991b1b" text-anchor="middle">Top anomalous signals</text>
+  <text x="905" y="212" font-size="7.9" fill="#991b1b" text-anchor="middle">(integer Δ vs. benign)</text>
+
+  <!-- ================= OFFLINE TRAINING PIPELINE ================= -->
+  <rect x="16" y="334" width="968" height="114" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3" stroke-dasharray="6,4"/>
+  <text x="32" y="355" font-size="11" font-weight="700" fill="#334155" letter-spacing="0.4">OFFLINE TRAINING PIPELINE — GPU Server (Privileged Full-to-Early Knowledge Distillation)</text>
+
+  <!-- O1: Curated PCAP Datasets -->
+  <g filter="url(#cardShadow)">
+    <rect x="32" y="368" width="248" height="66" rx="7" fill="#ffffff" stroke="#0f766e" stroke-width="1.3"/>
+    <text x="156" y="387" font-size="10.2" font-weight="700" fill="#0f766e" text-anchor="middle">1. Curated PCAP Datasets</text>
+    <text x="156" y="402" font-size="8.9" fill="#334155" text-anchor="middle">USTC-TFC2016 • CIRA-CIC-DoHBrw-2020</text>
+    <text x="156" y="415" font-size="8.9" fill="#334155" text-anchor="middle">CIC-IoT-2023 (subset) • Edge-IIoTset</text>
+    <text x="156" y="427" font-size="8.2" fill="#64748b" text-anchor="middle">Strip IPs/MACs/TTLs • Host/temporal splits</text>
+  </g>
+
+  <!-- Arrow O1 -> O2 -->
+  <line x1="280" y1="401" x2="306" y2="401" stroke="#475569" stroke-width="1.5" marker-end="url(#arrowDark)"/>
+
+  <!-- O2: Full-Flow Teacher -->
+  <g filter="url(#cardShadow)">
+    <rect x="308" y="368" width="212" height="66" rx="7" fill="#ffffff" stroke="#475569" stroke-width="1.3"/>
+    <text x="414" y="387" font-size="10.2" font-weight="700" fill="#0f172a" text-anchor="middle">2. Full-Flow Teacher (FP32)</text>
+    <text x="414" y="402" font-size="9" fill="#334155" text-anchor="middle">1D-CNN / Transformer</text>
+    <text x="414" y="416" font-size="9" fill="#475569" text-anchor="middle">Sees completed flows (≤200+ pkts)</text>
+    <text x="414" y="428" font-size="8.2" fill="#64748b" text-anchor="middle">Accuracy &amp; representation ceiling</text>
+  </g>
+
+  <!-- Arrow O2 -> O3 -->
+  <line x1="520" y1="401" x2="554" y2="401" stroke="#4338ca" stroke-width="1.5" marker-end="url(#arrowIndigo)"/>
+  <text x="537" y="394" font-size="8" font-weight="600" fill="#4338ca" text-anchor="middle">Logits</text>
+  <text x="537" y="413" font-size="8" font-weight="600" fill="#4338ca" text-anchor="middle">+ emb.</text>
+
+  <!-- O3: Privileged KD + QAT -->
+  <g filter="url(#cardShadow)">
+    <rect x="556" y="368" width="252" height="66" rx="7" fill="#eef2ff" stroke="#4338ca" stroke-width="1.4"/>
+    <text x="682" y="387" font-size="10.2" font-weight="700" fill="#3730a3" text-anchor="middle">3. Full→Early KD + INT8 QAT</text>
+    <text x="682" y="402" font-size="9" fill="#1e293b" text-anchor="middle">Early 2×K student mimics full-flow teacher</text>
+    <text x="682" y="416" font-size="9" fill="#1e293b" text-anchor="middle">Fit benign centroids • Export C99 INT8</text>
+    <text x="682" y="428" font-size="8.2" fill="#4338ca" text-anchor="middle">+ Tree baselines trained via emlearn</text>
+  </g>
+
+  <!-- Dashed Link: Offline Pipeline -> Extractor (same C binary, stops at container border to clear title) -->
+  <line x1="250" y1="334" x2="250" y2="233" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arrowSlate)"/>
+  <circle cx="250" cy="334" r="3" fill="#0f766e"/>
+  <rect x="197" y="280" width="106" height="17" rx="8.5" fill="#ffffff" stroke="#0f766e" stroke-width="0.9"/>
+  <text x="250" y="291.5" font-size="8.4" font-weight="700" fill="#0f766e" text-anchor="middle">Same C binary offline</text>
+
+  <!-- Dashed Link: O3 -> Stage 2 (deploy INT8 C weights, passes x=768 clearing Alert S1 ending at x=738) -->
+  <line x1="768" y1="368" x2="768" y2="227" stroke="#4338ca" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrowIndigo)"/>
+  <rect x="780" y="294" width="132" height="17" rx="8.5" fill="#eef2ff" stroke="#a5b4fc" stroke-width="0.9"/>
+  <text x="846" y="305.5" font-size="8.4" font-weight="700" fill="#3730a3" text-anchor="middle">Deploy INT8 C + centroids</text>
+
+  <!-- Compact Legend Box -->
+  <rect x="826" y="368" width="142" height="66" rx="7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="838" y="384" font-size="8.8" font-weight="700" fill="#334155">Legend</text>
+  <line x1="838" y1="396" x2="862" y2="396" stroke="#334155" stroke-width="1.6"/>
+  <text x="868" y="399" font-size="8.4" fill="#475569">Online packet/flow path</text>
+  <line x1="838" y1="410" x2="862" y2="410" stroke="#4338ca" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="868" y="413" font-size="8.4" fill="#475569">Offline build / deploy</text>
+  <rect x="838" y="419" width="10" height="8" rx="2" fill="#fee2e2" stroke="#b91c1c" stroke-width="1"/>
+  <text x="853" y="426" font-size="8.4" fill="#475569">Alert</text>
+  <rect x="892" y="419" width="10" height="8" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="1"/>
+  <text x="907" y="426" font-size="8.4" fill="#475569">Pass</text>
+</svg>

@@ -1,0 +1,35 @@
+# Datasets & captures
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+*.pcap
+*.pcapng
+*.csv
+*.npz
+
+# ML artifacts & Python environments
+*.pt
+*.pth
+*.onnx
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# C build artifacts
+build/
+*.o
+*.obj
+*.exe
+*.out
+*.so
+*.dll
+
+# Office lock files & OS/IDE clutter
+~$*.docx
+~$*.doc
+.DS_Store
+Thumbs.db
+.vscode/
