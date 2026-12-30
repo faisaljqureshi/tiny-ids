@@ -1,0 +1,13 @@
+FROM alpine:3.20
+
+RUN apk add --no-cache gcc musl-dev make libpcap-dev tcpreplay iproute2 nftables
+
+WORKDIR /opt/tinyids
+COPY Makefile ./
+COPY src ./src
+COPY data/samples ./data/samples
+COPY deploy/docker/run_mvp_live.sh ./run_mvp_live.sh
+
+RUN sed -i 's/\r$//' ./run_mvp_live.sh && chmod +x ./run_mvp_live.sh && make live && ls -lh tinyids
+
+ENTRYPOINT ["./run_mvp_live.sh"]

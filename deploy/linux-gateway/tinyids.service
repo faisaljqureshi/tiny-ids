@@ -1,0 +1,15 @@
+[Unit]
+Description=Tiny-IDS Edge Intrusion Detection Service
+After=network-online.target nftables.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/tinyids --iface eth0
+Restart=on-failure
+RestartSec=3
+MemoryMax=32M
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
