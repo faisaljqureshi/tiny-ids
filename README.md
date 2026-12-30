@@ -11,7 +11,7 @@ Lightweight, payload-agnostic intrusion detection for encrypted traffic, enginee
 ## Folder Structure
 
 ```text
-7thSemesterProject/
+Tiny-IDS/
 ├── src/
 │   ├── extractor/       # Unified C99 header-only PCAP/libpcap extractor & bounded flow table
 │   ├── stage1/          # Fast integer decision-tree gate (emlearn / C rules)
