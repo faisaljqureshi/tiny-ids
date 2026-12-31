@@ -162,20 +162,20 @@ class HeaderOnlyExtractor:
         h_syn = sum(x[2] for x in hq)
         h_ports = len({x[1] for x in hq})
 
-        self.swarm_events.append((ts, src, dport, 1 if is_syn else 0))
+        if is_syn:
+            self.swarm_events.append((ts, src, dport, 1))
         while self.swarm_events and ts - self.swarm_events[0][0] > WINDOW_S:
             self.swarm_events.popleft()
         # Active probing sources (external-looking or >= 2 SYNs)
         syn_by_src: dict[str, int] = defaultdict(int)
         ports_set: set[int] = set()
-        for _, s, p, syn in self.swarm_events:
-            if syn:
-                syn_by_src[s] += 1
-                ports_set.add(p)
+        for _, s, p, _ in self.swarm_events:
+            syn_by_src[s] += 1
+            ports_set.add(p)
         swarm_sources = sum(1 for c in syn_by_src.values() if c >= 2)
         return h_syn, h_ports, h_pkts, swarm_sources, len(ports_set)
 
-    def process_pcap(self, path: Path) -> list[FlowEntry]:
+    def process_pcap(self, path: Path, max_flows: int = 0) -> list[FlowEntry]:
         completed: list[FlowEntry] = []
         last_global_ts = 0.0
 
@@ -256,6 +256,8 @@ class HeaderOnlyExtractor:
             if not fe.emitted and fe.pkt_count >= SEQ_K:
                 fe.emitted = True
                 completed.append(fe)
+                if max_flows > 0 and len(completed) >= max_flows:
+                    break
 
         # Flush remaining flows (idle timeout / end of capture)
         for fe in list(self.flows.values()):

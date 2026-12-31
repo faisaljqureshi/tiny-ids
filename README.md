@@ -4,14 +4,16 @@
 
 Tiny-IDS detects cyberattacks in encrypted internet traffic—without decrypting your messages, without needing a GPU or cloud subscription, and using less than **16 MB of RAM**.
 
+![Tiny-IDS 3D Simulation Preview](docs/images/simulation_preview_textured.jpg)
+
 ---
 
 ## Project Team
 
-| Name | Roll Number |
-| :--- | :--- |
-| **Abdul Raffy** | `F23BARIN1E02138` |
-| **Faisal Jabbar** | `F23BARIN1E02129` |
+| Name | Roll Number | GitHub |
+| :--- | :--- | :--- |
+| **Abdul Raffy** | `F23BARIN1E02138` | [@Raffy0-1](https://github.com/Raffy0-1/) |
+| **Faisal Jabbar** | `F23BARIN1E02129` | [@faisaljqureshi](https://github.com/faisaljqureshi) |
 
 ---
 
@@ -68,8 +70,6 @@ python tests/test_pipeline.py
 python -m http.server 8765 --directory deploy/sim3d
 ```
 Then open **http://localhost:8765** in your browser. Drag to rotate, scroll to zoom, and click any attack scenario on the left.
-
-![Tiny-IDS 3D Simulation Preview](docs/images/simulation_preview_textured.jpg)
 
 ### 3. Run the Compiled C99 Engine in 128 MB Docker
 ```powershell
