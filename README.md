@@ -10,10 +10,13 @@ Tiny-IDS detects cyberattacks in encrypted internet traffic—without decrypting
 
 ## Project Team
 
-| Name | Roll Number | GitHub |
-| :--- | :--- | :--- |
-| **Abdul Raffy** | `F23BARIN1E02138` | [@Raffy0-1](https://github.com/Raffy0-1/) |
-| **Faisal Jabbar** | `F23BARIN1E02129` | [@faisaljqureshi](https://github.com/faisaljqureshi) |
+| Name | Roll Number | Role | GitHub |
+| :--- | :--- | :--- | :--- |
+| **Abdul Raffy** | `F23BARIN1E02138` | Head Contributor | [@Raffy0-1](https://github.com/Raffy0-1/) |
+| **Faisal Jabbar** | `F23BARIN1E02129` | Head Contributor | [@faisaljqureshi](https://github.com/faisaljqureshi) |
+| **Muhammad Adil Nawaz** | `F23BARIN1E02127` | Member | — |
+| **Ghulam Yaseen** | `F23BARIN1E02101` | Member | — |
+| **Muhammad Abdullah** | `F23BARIN1E02123` | Member | — |
 
 ---
 
