@@ -124,7 +124,7 @@ Tiny-IDS/
 
 ## Key Documents
 - **Layman Presentation Guide (PDF):** [docs/Tiny-IDS_Layman_Guide.pdf](docs/Tiny-IDS_Layman_Guide.pdf)
-- **Project Proposal:** [Tiny-IDS_Project_Proposal.md](Tiny-IDS_Project_Proposal.md) ([PDF](Tiny-IDS_Project_Proposal_PrintReady.pdf))
+- **Project Proposal:** [Tiny-IDS_Project_Proposal.md](Tiny-IDS_Project_Proposal.md) ([DOCX](Tiny-IDS_Project_Proposal.docx))
 - **Technical Engineering Blueprint:** [Technical_Blueprint.md](Technical_Blueprint.md)
 - **Gaps & Production Checklist:** [docs/DEMO_GAPS_AND_TODO.md](docs/DEMO_GAPS_AND_TODO.md) | [docs/TASKS.md](docs/TASKS.md)
 - **Architecture Diagrams:** [architecture.svg](architecture.svg) | [architecture_technical.svg](architecture_technical.svg)

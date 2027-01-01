@@ -49,7 +49,15 @@ def main() -> None:
     args = parser.parse_args()
 
     d = np.load(args.splits)
-    X_tr = torch.tensor(d["X_s2_train"], dtype=torch.float32) / 127.0
+    if "X_teacher_train" in d:
+        print(f"Using full-flow privileged tensor X_teacher_train {d['X_teacher_train'].shape}")
+        X_tr = torch.tensor(d["X_teacher_train"], dtype=torch.float32) / 127.0
+    else:
+        print(
+            "WARNING: X_teacher_train not found in splits.npz; falling back to early-packet X_s2_train. "
+            "Add full-flow sequences (<=200 pkts) for true Full-to-Early Privileged KD."
+        )
+        X_tr = torch.tensor(d["X_s2_train"], dtype=torch.float32) / 127.0
     y_tr = torch.tensor(d["y_train"], dtype=torch.long)
 
     loader = DataLoader(TensorDataset(X_tr, y_tr), batch_size=32, shuffle=True)

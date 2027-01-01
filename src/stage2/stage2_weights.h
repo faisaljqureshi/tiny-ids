@@ -6,6 +6,12 @@
 #define S2_FILTERS 16
 #define S2_EMB_DIM 20
 
+/*
+ * NOTE: S2_CONV_B, S2_PROJ_W, and S2_PROJ_B were added to align stage2_cnn.c
+ * exactly with EarlyStudentCNN (conv -> ReLU -> mean -> proj -> ReLU -> head)
+ * in ml/student/train_student_kd.py. Re-run train_student_kd.py to overwrite
+ * these temporary placeholder projection parameters with trained weights.
+ */
 static const int8_t S2_CONV_W[S2_FILTERS][2][3] = {
     {{-48, -46, -31}, {7, 36, 28}},
     {{-31, 21, 46}, {26, 41, 7}},
@@ -23,6 +29,38 @@ static const int8_t S2_CONV_W[S2_FILTERS][2][3] = {
     {{93, -6, 20}, {46, 48, -15}},
     {{-51, -23, -12}, {32, 39, 12}},
     {{115, -15, 5}, {42, 24, -13}}
+};
+
+static const int32_t S2_CONV_B[S2_FILTERS] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+};
+
+/* Identity pass-through placeholder until re-exported by train_student_kd.py */
+static const int8_t S2_PROJ_W[S2_EMB_DIM][S2_FILTERS] = {
+    {127, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 127, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 127, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 127, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 127, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 127, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 127, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 127, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 127, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 127, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 127, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 127, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 127, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 127, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 127, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 127},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+};
+
+static const int32_t S2_PROJ_B[S2_EMB_DIM] = {
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 };
 
 static const int8_t S2_HEAD_W[S2_EMB_DIM] = {
